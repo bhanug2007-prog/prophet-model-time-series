@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tomato Market Intelligence System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       HEADER
+  ═══════════════════════════════════════════ -->
+  <header class="header">
+    <div class="header-left">
+      <div class="header-logo">
+        <div class="logo-icon">🍅</div>
+        <div>
+          <h1 class="header-title">Tomato Market Intelligence System</h1>
+          <p class="header-sub">Harvest Season · Supply Shock Prediction · Market Recommendation</p>
+        </div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="header-meta">
+        <span class="meta-tag">Agmarknet 2021–2026</span>
+        <span class="meta-tag">10 States</span>
+        <span class="meta-tag live-tag"><span class="live-pulse"></span>Live</span>
+      </div>
+      <div class="header-avatar">
+        <span>🌾</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════
+       FILTER PANEL
+  ═══════════════════════════════════════════ -->
+  <section class="filter-panel">
+    <div class="filter-inner">
+      <div class="filter-group">
+        <label class="filter-label">Native State</label>
+        <select class="filter-select" id="native-state">
+          <option value="Andhra Pradesh">Andhra Pradesh</option>
+          <option value="Bihar">Bihar</option>
+          <option value="Gujarat">Gujarat</option>
+          <option value="Karnataka" selected>Karnataka</option>
+          <option value="Madhya Pradesh">Madhya Pradesh</option>
+          <option value="Maharashtra">Maharashtra</option>
+          <option value="Odisha">Odisha</option>
+          <option value="Tamil Nadu">Tamil Nadu</option>
+          <option value="Telangana">Telangana</option>
+          <option value="West Bengal">West Bengal</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label">Compare States</label>
+        <div class="multi-select-wrap" id="compare-wrap">
+          <div class="multi-select-display" id="compare-display" onclick="toggleMultiSelect()">
+            <span id="compare-text">Select states...</span>
+            <span class="arrow">▾</span>
+          </div>
+          <div class="multi-select-dropdown" id="compare-dropdown">
+            <label class="multi-opt"><input type="checkbox" value="Andhra Pradesh" onchange="updateCompare()"/> Andhra Pradesh</label>
+            <label class="multi-opt"><input type="checkbox" value="Bihar" onchange="updateCompare()"/> Bihar</label>
+            <label class="multi-opt"><input type="checkbox" value="Gujarat" onchange="updateCompare()"/> Gujarat</label>
+            <label class="multi-opt"><input type="checkbox" value="Karnataka" checked onchange="updateCompare()"/> Karnataka</label>
+            <label class="multi-opt"><input type="checkbox" value="Madhya Pradesh" onchange="updateCompare()"/> Madhya Pradesh</label>
+            <label class="multi-opt"><input type="checkbox" value="Maharashtra" checked onchange="updateCompare()"/> Maharashtra</label>
+            <label class="multi-opt"><input type="checkbox" value="Odisha" onchange="updateCompare()"/> Odisha</label>
+            <label class="multi-opt"><input type="checkbox" value="Tamil Nadu" onchange="updateCompare()"/> Tamil Nadu</label>
+            <label class="multi-opt"><input type="checkbox" value="Telangana" checked onchange="updateCompare()"/> Telangana</label>
+            <label class="multi-opt"><input type="checkbox" value="West Bengal" onchange="updateCompare()"/> West Bengal</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label">Year Range</label>
+        <select class="filter-select" id="year-range">
+          <option value="all" selected>2021 – 2026</option>
+          <option value="2021">2021</option>
+          <option value="2022">2022</option>
+          <option value="2023">2023</option>
+          <option value="2024">2024</option>
+          <option value="2025">2025</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label">Harvest Month</label>
+        <select class="filter-select" id="harvest-month">
+          <option value="all" selected>All Months</option>
+          <option value="1">January</option>
+          <option value="2">February</option>
+          <option value="3">March</option>
+          <option value="4">April</option>
+          <option value="5">May</option>
+          <option value="6">June</option>
+          <option value="7">July</option>
+          <option value="8">August</option>
+          <option value="9">September</option>
+          <option value="10">October</option>
+          <option value="11">November</option>
+          <option value="12">December</option>
+        </select>
+      </div>
+
+      <button class="analyze-btn" id="analyze-btn" onclick="runAnalysis()">
+        <span id="btn-text">⚡ Analyze Market</span>
+        <div class="btn-spinner" id="btn-spinner" style="display:none;"></div>
+      </button>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       KPI ROW
+  ═══════════════════════════════════════════ -->
+  <section class="kpi-row">
+    <div class="kpi-card">
+      <div class="kpi-icon">📈</div>
+      <div>
+        <div class="kpi-label">Avg Price (Native)</div>
+        <div class="kpi-value" id="kpi-native-price">₹1,980</div>
+        <div class="kpi-sub">Rs./Quintal</div>
+      </div>
+    </div>
+    <div class="kpi-card kpi-green">
+      <div class="kpi-icon">🏆</div>
+      <div>
+        <div class="kpi-label">Best Market</div>
+        <div class="kpi-value" id="kpi-best-market">Odisha</div>
+        <div class="kpi-sub">Highest avg price</div>
+      </div>
+    </div>
+    <div class="kpi-card kpi-red">
+      <div class="kpi-icon">⚡</div>
+      <div>
+        <div class="kpi-label">Shock Events</div>
+        <div class="kpi-value" id="kpi-shocks">247</div>
+        <div class="kpi-sub">Price drops &gt;20%</div>
+      </div>
+    </div>
+    <div class="kpi-card kpi-amber">
+      <div class="kpi-icon">🌱</div>
+      <div>
+        <div class="kpi-label">Harvest Season</div>
+        <div class="kpi-value" id="kpi-harvest">Feb – Mar</div>
+        <div class="kpi-sub">Lowest price period</div>
+      </div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon">💰</div>
+      <div>
+        <div class="kpi-label">Max Profit Opportunity</div>
+        <div class="kpi-value" id="kpi-profit">₹860</div>
+        <div class="kpi-sub">Rs./Quintal difference</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       MAIN DASHBOARD GRID
+  ═══════════════════════════════════════════ -->
+  <main class="dashboard-grid">
+
+    <!-- PANEL 1: Historical Price Trend -->
+    <div class="panel panel-wide">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">Tomato Price Trend Across States</h2>
+          <p class="panel-sub">Historical price movement (Rs./Quintal) · 2021–2026</p>
+        </div>
+        <span class="panel-badge badge-blue">LINE CHART</span>
+      </div>
+      <div class="chart-box" style="height:280px;">
+        <canvas id="trendChart"></canvas>
+      </div>
+    </div>
+
+    <!-- PANEL 2: Seasonal Analysis -->
+    <div class="panel">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">Seasonal Harvest Pattern</h2>
+          <p class="panel-sub">Monthly avg price per state</p>
+        </div>
+        <span class="panel-badge badge-green">SEASONAL</span>
+      </div>
+      <div class="chart-box" style="height:220px;">
+        <canvas id="seasonChart"></canvas>
+      </div>
+      <div class="insight-box">
+        <span class="insight-icon">💡</span>
+        <p id="seasonal-insight">Price drops in Feb–Mar indicate harvest season in Andhra Pradesh. High supply leads to lower market prices.</p>
+      </div>
+    </div>
+
+    <!-- PANEL 3: State Price Comparison -->
+    <div class="panel">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">Current Market Price Comparison</h2>
+          <p class="panel-sub">Average price across all states</p>
+        </div>
+        <span class="panel-badge badge-amber">BAR CHART</span>
+      </div>
+      <div class="chart-box" style="height:220px;">
+        <canvas id="compareChart"></canvas>
+      </div>
+      <div class="compare-legend">
+        <span class="legend-dot dot-green"></span><span>Highest Price</span>
+        <span class="legend-dot dot-red"></span><span>Lowest Price</span>
+      </div>
+    </div>
+
+    <!-- PANEL 4: Price Forecast -->
+    <div class="panel panel-wide">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">30–60 Day Price Forecast (Prophet Model)</h2>
+          <p class="panel-sub">Past prices + future prediction with confidence band</p>
+        </div>
+        <span class="panel-badge badge-purple">FORECAST</span>
+      </div>
+      <div class="chart-box" style="height:260px;">
+        <canvas id="forecastChart"></canvas>
+      </div>
+    </div>
+
+    <!-- PANEL 5: Supply Shock Alert -->
+    <div class="panel">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">Supply Shock Alerts</h2>
+          <p class="panel-sub">Price drops &gt;20% detected</p>
+        </div>
+        <span class="panel-badge badge-red">⚠️ ALERT</span>
+      </div>
+      <div id="shock-alerts">
+        <div class="shock-card shock-high">
+          <div class="shock-header">
+            <span class="shock-icon">⚠️</span>
+            <span class="shock-state">Andhra Pradesh</span>
+            <span class="shock-date">2023-07-14</span>
+          </div>
+          <p class="shock-msg">Tomato arrivals surged by 180%. Prices dropped <strong>₹420 → ₹310</strong> in a single day.</p>
+          <p class="shock-action">⚡ Expect further price drop in next 5 days. Consider delaying sale.</p>
+        </div>
+        <div class="shock-card shock-medium">
+          <div class="shock-header">
+            <span class="shock-icon">🔔</span>
+            <span class="shock-state">Karnataka</span>
+            <span class="shock-date">2023-09-02</span>
+          </div>
+          <p class="shock-msg">Price dropped from <strong>₹1,800 → ₹1,350</strong> due to post-monsoon harvest surge.</p>
+          <p class="shock-action">📊 Monitor for next 7 days before selling.</p>
+        </div>
+        <div class="shock-card shock-low">
+          <div class="shock-header">
+            <span class="shock-icon">ℹ️</span>
+            <span class="shock-state">Maharashtra</span>
+            <span class="shock-date">2024-02-18</span>
+          </div>
+          <p class="shock-msg">Mild price correction of <strong>22%</strong> during peak harvest season.</p>
+          <p class="shock-action">✅ Price expected to recover within 2 weeks.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 6: AI Smart Recommendation -->
+    <div class="panel recommendation-panel">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">💡 AI Market Recommendation</h2>
+          <p class="panel-sub">Smart selling strategy based on current data</p>
+        </div>
+        <span class="panel-badge badge-green">AI INSIGHT</span>
+      </div>
+      <div class="recommendation-body" id="recommendation-body">
+        <div class="rec-state-row">
+          <div class="rec-native">
+            <span class="rec-label">Your State</span>
+            <span class="rec-state-name" id="rec-native-name">Karnataka</span>
+            <span class="rec-price-tag" id="rec-native-price">₹1,980 /Qtl</span>
+          </div>
+          <div class="rec-arrow">→</div>
+          <div class="rec-target">
+            <span class="rec-label">Best Market</span>
+            <span class="rec-state-name rec-target-name" id="rec-target-name">Odisha</span>
+            <span class="rec-price-tag rec-price-high" id="rec-target-price">₹2,380 /Qtl</span>
+          </div>
+        </div>
+
+        <div class="rec-options">
+          <div class="rec-option rec-option-best">
+            <span class="rec-opt-label">🏆 Option 1 — Sell Now in Odisha</span>
+            <span class="rec-opt-profit" id="rec-opt1-profit">Profit: +₹400/Qtl</span>
+            <p class="rec-opt-desc">Transport tomatoes to Odisha market. Current price gap is significant. Best short-term opportunity.</p>
+          </div>
+          <div class="rec-option">
+            <span class="rec-opt-label">⏳ Option 2 — Wait 30 Days</span>
+            <span class="rec-opt-profit">Expected: ₹2,100–₹2,400/Qtl</span>
+            <p class="rec-opt-desc">Prophet model forecasts price recovery in 30 days. Hold if storage is available.</p>
+          </div>
+        </div>
+
+        <div class="rec-strategy">
+          <span class="strategy-icon">🎯</span>
+          <div>
+            <strong>Suggested Strategy:</strong>
+            <p id="strategy-text">Harvest season detected in Karnataka. Sell 60% in Odisha now for maximum profit. Hold 40% for 30-day price recovery.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 7: Profit Analysis Table -->
+    <div class="panel panel-full">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">Profit Opportunity Analysis</h2>
+          <p class="panel-sub">Source → Target state profit calculation (Rs./Quintal)</p>
+        </div>
+        <span class="panel-badge badge-blue">PROFIT TABLE</span>
+      </div>
+      <div class="table-scroll">
+        <table class="profit-table" id="profit-table">
+          <thead>
+            <tr>
+              <th>SOURCE STATE</th>
+              <th>TARGET STATE</th>
+              <th>SOURCE PRICE</th>
+              <th>TARGET PRICE</th>
+              <th>PROFIT (Rs./Qtl)</th>
+              <th>OPPORTUNITY</th>
+            </tr>
+          </thead>
+          <tbody id="profit-body">
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <span>🍅 Tomato Market Intelligence System · Data: Agmarknet · Powered by Prophet + LSTM</span>
+    <span>Flask · Pandas · Chart.js · 10 States · 2021–2026</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
